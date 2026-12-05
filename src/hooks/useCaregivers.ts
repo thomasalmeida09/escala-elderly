@@ -1,11 +1,9 @@
 import { useState, useEffect } from 'react';
 import caregiversData from '../mocks/Caregive.json';
+import type { Cuidador } from '../types/cuidador';
 
-export interface Cuidador {
-  id: number;
-  nome: string;
-  status: string;
-}
+// O JSON não carrega tipos: aqui afirmamos que ele segue o contrato.
+const cargaInicial = caregiversData as Cuidador[];
 
 export function useCaregivers() {
   const [cuidadores, setCuidadores] = useState<Cuidador[]>([]);
@@ -17,7 +15,7 @@ export function useCaregivers() {
       setLoading(true);
       // Simula delay de 1.2 segundos de rede
       await new Promise((resolve) => setTimeout(resolve, 1200));
-      setCuidadores(caregiversData);
+      setCuidadores(cargaInicial);
       setLoading(false);
     };
 
