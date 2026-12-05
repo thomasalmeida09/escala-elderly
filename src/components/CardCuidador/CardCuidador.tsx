@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import Text from '../common/Text';
 import { styles } from './CardCuidador.styles';
-import type { Cuidador } from '../../hooks/useCaregivers';
+import type { Cuidador } from '../../types/cuidador';
 
 interface CardCuidadorProps {
   cuidador: Cuidador;
